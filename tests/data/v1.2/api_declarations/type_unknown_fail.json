@@ -1,0 +1,17 @@
+{
+    "apis": [
+        {
+            "operations": [
+                {
+                    "method": "GET",
+                    "nickname": "foo",
+                    "parameters": [],
+                    "type": "unknown"
+                }
+            ],
+            "path": "/foo"
+        }
+    ],
+    "basePath": "http://localhost",
+    "swaggerVersion": "1.2"
+}

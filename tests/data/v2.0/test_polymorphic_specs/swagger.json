@@ -1,0 +1,133 @@
+{
+    "basePath": "/",
+    "definitions": {
+        "BaseObject": {
+            "allOf": [
+                {
+                    "$ref": "#/definitions/GenericPet"
+                }
+            ]
+        },
+        "Bird": {
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            },
+            "title": "Bird",
+            "type": "object"
+        },
+        "Cat": {
+            "allOf": [
+                {
+                    "$ref": "#/definitions/GenericPet"
+                },
+                {
+                    "properties": {
+                        "color": {
+                            "enum": [
+                                "red",
+                                "green",
+                                "yellow",
+                                "white",
+                                "black"
+                            ],
+                            "type": "string"
+                        }
+                    }
+                }
+            ],
+            "title": "Cat",
+            "type": "object"
+        },
+        "Dog": {
+            "allOf": [
+                {
+                    "$ref": "#/definitions/GenericPet"
+                },
+                {
+                    "properties": {
+                        "birth_date": {
+                            "format": "date",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "birth_date"
+                    ]
+                }
+            ],
+            "title": "Dog",
+            "type": "object"
+        },
+        "GenericPet": {
+            "discriminator": "type",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "weight": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "type",
+                "weight"
+            ],
+            "title": "GenericPet",
+            "type": "object"
+        },
+        "PetList": {
+            "properties": {
+                "list": {
+                    "items": {
+                        "$ref": "#/definitions/GenericPet"
+                    },
+                    "type": "array"
+                },
+                "number_of_pets": {
+                    "type": "integer"
+                }
+            },
+            "type": "object"
+        },
+        "Whale": {
+            "allOf": [
+                {
+                    "$ref": "#/definitions/Bird"
+                },
+                {
+                    "properties": {
+                        "weight": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            ],
+            "title": "Whale",
+            "type": "object"
+        }
+    },
+    "info": {
+        "description": "Small example of polymorphic Swaggr specs",
+        "title": "Pets",
+        "version": "0.0.0"
+    },
+    "paths": {
+        "/pets": {
+            "get": {
+                "operationId": "get_pets",
+                "responses": {
+                    "200": {
+                        "description": "Pet List"
+                    }
+                },
+                "summary": "Get all the pets"
+            }
+        }
+    },
+    "swagger": "2.0"
+}

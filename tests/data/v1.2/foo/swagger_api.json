@@ -1,0 +1,9 @@
+{
+    "apis": [
+        {
+            "description": "Some description",
+            "path": "/foo"
+        }
+    ],
+    "swaggerVersion": "1.2"
+}

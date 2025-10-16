@@ -1,0 +1,37 @@
+{
+    "apis": [
+        {
+            "operations": [
+                {
+                    "items": {
+                        "$ref": "FooResponse"
+                    },
+                    "method": "GET",
+                    "nickname": "foo",
+                    "parameters": [
+                        {
+                            "name": "name",
+                            "paramType": "query",
+                            "type": "string"
+                        }
+                    ],
+                    "type": "array"
+                }
+            ],
+            "path": "/foo"
+        }
+    ],
+    "basePath": "http://localhost",
+    "models": {
+        "FooResponse": {
+            "id": "FooResponse",
+            "properties": {
+                "message": {
+                    "description": "A message",
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "swaggerVersion": "1.2"
+}

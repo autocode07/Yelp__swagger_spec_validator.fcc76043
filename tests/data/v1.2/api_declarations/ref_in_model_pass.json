@@ -1,0 +1,35 @@
+{
+    "apis": [
+        {
+            "operations": [
+                {
+                    "method": "GET",
+                    "nickname": "foo",
+                    "parameters": [],
+                    "type": "bar"
+                }
+            ],
+            "path": "/foo"
+        }
+    ],
+    "basePath": "http://localhost",
+    "models": {
+        "bar": {
+            "id": "bar",
+            "properties": {
+                "baz": {
+                    "$ref": "qux"
+                }
+            }
+        },
+        "qux": {
+            "id": "qux",
+            "properties": {
+                "quux": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "swaggerVersion": "1.2"
+}

@@ -1,0 +1,10 @@
+{
+    "pong": {
+        "properties": {
+            "pang": {
+                "type": "string"
+            }
+        },
+        "type": "object"
+    }
+}

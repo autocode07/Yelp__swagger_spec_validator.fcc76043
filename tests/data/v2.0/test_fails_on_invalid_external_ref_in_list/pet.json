@@ -1,0 +1,7 @@
+{
+    "parameter": {
+        "description": "`name` is missing - this should fail validation",
+        "in": "query",
+        "type": "string"
+    }
+}

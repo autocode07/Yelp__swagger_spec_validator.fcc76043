@@ -1,0 +1,27 @@
+{
+    "apis": [
+        {
+            "operations": [
+                {
+                    "$ref": "bar",
+                    "method": "GET",
+                    "nickname": "foo",
+                    "parameters": []
+                }
+            ],
+            "path": "/foo"
+        }
+    ],
+    "basePath": "http://localhost",
+    "models": {
+        "bar": {
+            "id": "bar",
+            "properties": {
+                "baz": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "swaggerVersion": "1.2"
+}
