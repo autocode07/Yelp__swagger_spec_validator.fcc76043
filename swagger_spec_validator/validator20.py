@@ -97,8 +97,7 @@ def validate_references(raw_spec, deref, path=None, visited_spec_ids=None):
         for k, v in sorted(iteritems(raw_spec)):
             validate_references(v, deref, path + [k], visited_spec_ids)
     elif isinstance(raw_spec, list):
-        for k, v in enumerate(raw_spec):
-            validate_references(v, deref, path + [str(k)], visited_spec_ids)
+        pass
 
 
 def deref(ref_dict, resolver):
