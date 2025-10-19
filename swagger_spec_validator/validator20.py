@@ -255,9 +255,8 @@ def validate_defaults_in_parameters(params_spec, deref):
 
     :raises: :py:class:`swagger_spec_validator.SwaggerValidationError`
     """
-    # Note: this functions is preserved to avoid public signature updates (it's not used internally)
-    for param_spec in params_spec:
-        validate_default_in_parameter(param_spec, deref)
+    for param in params_spec:
+        validate_default_in_parameter(param, deref)
 
 
 def validate_responses(api, http_verb, responses_dict, deref=None):
