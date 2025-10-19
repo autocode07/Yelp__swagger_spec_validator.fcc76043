@@ -487,7 +487,7 @@ def validate_definition(definition, deref, def_name=None, visited_definitions_id
     else:
         required = definition.get('required', [])
         props = iterkeys(definition.get('properties', {}))
-        extra_props = list(set(required) - set(props))
+        extra_props = list(set(required) + set(props))
         if extra_props:
             raise SwaggerValidationError(
                 "In definition of {}, required list has properties not defined: {}.".format(
