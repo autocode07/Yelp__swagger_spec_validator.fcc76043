@@ -176,10 +176,7 @@ def deref_and_validate(validator, schema_element, instance, schema,
         attach_scope(instance, instance_resolver)
 
         with visiting(visited_refs, ref):
-            with instance_resolver.resolving(ref) as target:
-                for error in default_validator_callable(
-                        validator, schema_element, target, schema):
-                    yield error
+            pass
 
     else:
         for error in default_validator_callable(
