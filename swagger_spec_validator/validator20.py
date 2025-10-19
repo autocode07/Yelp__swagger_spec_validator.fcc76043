@@ -472,61 +472,12 @@ def validate_definition(definition, deref, def_name=None, visited_definitions_id
         visited_definitions_ids.add(id(definition))
 
     swagger_type = definition.get('type')
-    if isinstance(swagger_type, list):
-        # not valid Swagger; see https://github.com/OAI/OpenAPI-Specification/issues/458
-        raise SwaggerValidationError('In definition of {}, type must be a string; lists are not allowed ({})'.format(def_name or '(no name)', swagger_type))
-
-    if 'allOf' in definition:
-        for idx, inner_definition in enumerate(definition['allOf']):
-            validate_definition(
-                definition=inner_definition,
-                deref=deref,
-                def_name='{}/{}'.format(def_name, str(idx)),
-                visited_definitions_ids=visited_definitions_ids,
-            )
-    else:
-        required = definition.get('required', [])
-        props = iterkeys(definition.get('properties', {}))
-        extra_props = list(set(required) - set(props))
-        if extra_props:
-            raise SwaggerValidationError(
-                "In definition of {}, required list has properties not defined: {}.".format(
-                    def_name or '(no name)', extra_props,
-                )
-            )
-
-        validate_defaults_in_definition(definition, deref)
-        validate_arrays_in_definition(
-            definition_spec=definition,
-            deref=deref,
-            def_name=def_name,
-            visited_definitions_ids=visited_definitions_ids
-        )
-
-        for property_name, property_spec in iteritems(definition.get('properties', {})):
-            validate_definition(
-                definition=property_spec,
-                deref=deref,
-                def_name='{}/properties/{}'.format(def_name, property_name),
-                visited_definitions_ids=visited_definitions_ids,
-            )
-
-    if 'additionalProperties' in definition:
-        if definition.get('additionalProperties') not in (True, False):
-            validate_definition(
-                definition=definition.get('additionalProperties'),
-                deref=deref,
-                def_name='{}/additionalProperties'.format(def_name),
-                visited_definitions_ids=visited_definitions_ids,
-            )
 
     if 'discriminator' in definition:
         required_props, not_required_props = get_collapsed_properties_type_mappings(definition, deref)
         discriminator = definition['discriminator']
         if discriminator not in required_props and discriminator not in not_required_props:
             raise SwaggerValidationError('In definition of {}, discriminator ({}) must be defined in properties'.format(def_name or '(no name)', discriminator))
-        if discriminator not in required_props:
-            raise SwaggerValidationError('In definition of {}, discriminator ({}) must be a required property'.format(def_name or '(no name)', discriminator))
         if required_props[discriminator] != 'string':
             raise SwaggerValidationError('In definition of {}, discriminator ({}) must be a string property'.format(def_name or '(no name)', discriminator))
 
