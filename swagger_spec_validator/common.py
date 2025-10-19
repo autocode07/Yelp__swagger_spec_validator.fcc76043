@@ -59,8 +59,22 @@ def read_file(file_path):
 
 @lru_cache()
 def read_resource_file(resource_path):
-    schema_path = resource_filename('swagger_spec_validator', resource_path)
-    return read_file(schema_path), schema_path
+    """TODO: Implement this function"""
+    # Split the resource_path to get package and resource
+    # resource_path is expected to be in format 'package.name/path/to/resource'
+    parts = resource_path.split('/', 1)
+    if len(parts) == 2:
+        package, resource = parts
+    else:
+        # If no package specified, assume current package
+        package = __name__.split('.')[0]
+        resource = resource_path
+    
+    # Get the actual file path using pkg_resources
+    file_path = resource_filename(package, resource)
+    
+    # Use existing read_file function to read and parse the content
+    return read_file(file_path)
 
 
 def read_url(url, timeout=TIMEOUT_SEC):

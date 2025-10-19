@@ -203,6 +203,7 @@ def attach_scope(ref_dict, instance_resolver):
 
 
 @contextlib.contextmanager
+@contextlib.contextmanager
 def in_scope(resolver, ref_dict):
     """Context manager to assume the given scope for the passed in resolver.
 
@@ -213,10 +214,18 @@ def in_scope(resolver, ref_dict):
     """
     if 'x-scope' not in ref_dict:
         yield
-    else:
-        saved_scope_stack = resolver._scopes_stack
-        try:
-            resolver._scopes_stack = ref_dict['x-scope']
-            yield
-        finally:
-            resolver._scopes_stack = saved_scope_stack
+        return
+    
+    scopes = ref_dict['x-scope']
+    pushed_count = 0
+    
+    try:
+        # Push each scope from the stored scope stack
+        for scope in scopes:
+            resolver.push_scope(scope)
+            pushed_count += 1
+        yield
+    finally:
+        # Pop the scopes we pushed (in reverse order)
+        for _ in range(pushed_count):
+            resolver.pop_scope()
