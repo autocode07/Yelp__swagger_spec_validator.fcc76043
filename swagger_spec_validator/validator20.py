@@ -261,28 +261,35 @@ def validate_defaults_in_parameters(params_spec, deref):
 
 
 def validate_responses(api, http_verb, responses_dict, deref=None):
-    if is_ref(responses_dict):
+    """Validates the responses section of an API operation.
+    
+    :param api: API path name
+    :param http_verb: HTTP method name  
+    :param responses_dict: dict of response objects
+    :param deref: callable that dereferences $refs
+    
+    :raises: :py:class:`swagger_spec_validator.SwaggerValidationError`
+    """
+    if not responses_dict:
         raise SwaggerValidationError(
-            '{http_verb} {api} does not have a valid responses section. '
-            'That section cannot be just a reference to another object.'.format(
-                http_verb=http_verb.upper(),
-                api=api,
+            "Operation '{}' on path '{}' must have at least one response defined".format(
+                http_verb, api
             )
         )
-    for response_status, response_spec in iteritems(responses_dict):
-        response_schema = response_spec.get('schema')
-        if response_schema is None:
-            continue
-        validate_definition(
-            definition=response_schema,
-            deref=deref,
-            def_name='#/paths/{api}/{http_verb}/responses/{status_code}'.format(
-                http_verb=http_verb,
-                api=api,
-                status_code=response_status,
-            ),
-            visited_definitions_ids=set(),
-        )
+    
+    responses_dict = deref(responses_dict) if deref else responses_dict
+    
+    for response_code, response_spec in iteritems(responses_dict):
+        response_spec = deref(response_spec) if deref else response_spec
+        
+        # Validate response schema if present
+        if isinstance(response_spec, dict) and 'schema' in response_spec:
+            validate_definition(
+                definition=response_spec['schema'],
+                deref=deref,
+                def_name='#/paths/{}/{}/responses/{}/schema'.format(api, http_verb, response_code),
+                visited_definitions_ids=set(),
+            )
 
 
 def validate_non_body_parameter(param, deref, def_name):
