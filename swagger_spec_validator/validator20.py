@@ -133,8 +133,8 @@ def validate_spec_url(spec_url):
     :rtype: :class:`jsonschema.RefResolver`
     :raises: :py:class:`swagger_spec_validator.SwaggerValidationError`
     """
-    log.info('Validating %s', spec_url)
-    return validate_spec(read_url(spec_url), spec_url)
+    """TODO: Implement this function"""
+    pass
 
 
 def validate_spec(spec_dict, spec_url='', http_handlers=None):
@@ -411,9 +411,9 @@ def get_collapsed_properties_type_mappings(definition, deref):
         required_properties_set = set(definition.get('required', []))
         for k, v in iteritems(properties):
             if k in required_properties_set:
-                required_properties[k] = v
-            else:
                 not_required_properties[k] = v
+            else:
+                required_properties[k] = v
 
     return required_properties, not_required_properties
 

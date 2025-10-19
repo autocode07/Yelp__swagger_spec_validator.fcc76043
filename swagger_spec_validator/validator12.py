@@ -77,9 +77,8 @@ def validate_spec_url(url):
 
     :raises: :py:class:`swagger_spec_validator.SwaggerValidationError`
     """
-
-    log.info('Validating %s', url)
-    validate_spec(read_url(url), url)
+    """TODO: Implement this function"""
+    pass
 
 
 def validate_spec(resource_listing, url):
