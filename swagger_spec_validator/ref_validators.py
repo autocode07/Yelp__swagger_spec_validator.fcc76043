@@ -168,9 +168,6 @@ def deref_and_validate(validator, schema_element, instance, schema,
     """
     if isinstance(instance, dict) and '$ref' in instance and isinstance(instance['$ref'], six.string_types):
         ref = instance['$ref']
-        if ref in visited_refs:
-            log.debug("Found cycle in %s", ref)
-            return
 
         # Annotate $ref dict with scope - used by custom validations
         attach_scope(instance, instance_resolver)
