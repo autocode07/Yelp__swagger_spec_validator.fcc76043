@@ -59,8 +59,9 @@ def read_file(file_path):
 
 @lru_cache()
 def read_resource_file(resource_path):
-    schema_path = resource_filename('swagger_spec_validator', resource_path)
-    return read_file(schema_path), schema_path
+    """TODO: Implement this function"""
+    file_path = resource_filename(__name__.split('.')[0], resource_path)
+    return read_file(file_path)
 
 
 def read_url(url, timeout=TIMEOUT_SEC):
