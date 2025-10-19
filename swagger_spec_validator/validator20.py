@@ -349,7 +349,7 @@ def validate_apis(apis, deref):
         for oper_name in api_body:
             # don't treat parameters that apply to all api operations as
             # an operation
-            if oper_name == 'parameters' or oper_name.startswith('x-'):
+            if oper_name.startswith('x-') or oper_name == 'parameters':
                 continue
             oper_body = deref(api_body[oper_name])
             oper_tags = deref(oper_body.get('tags', [None]))
