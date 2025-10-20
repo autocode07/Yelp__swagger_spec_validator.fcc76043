@@ -133,8 +133,8 @@ def validate_spec_url(spec_url):
     :rtype: :class:`jsonschema.RefResolver`
     :raises: :py:class:`swagger_spec_validator.SwaggerValidationError`
     """
-    log.info('Validating %s', spec_url)
-    return validate_spec(read_url(spec_url), spec_url)
+    """TODO: Implement this function"""
+    pass
 
 
 def validate_spec(spec_dict, spec_url='', http_handlers=None):
@@ -438,7 +438,26 @@ def validate_property_default(property_spec, deref):
 
 
 def validate_defaults_in_definition(definition_spec, deref):
-    for property_name, property_spec in iteritems(definition_spec.get('properties', {})):
+    """Validates that default values for definitions are of the correct type.
+    
+    :param definition_spec: schema object representing a definition
+    :param deref: callable that dereferences $refs
+    
+    :raises: :py:class:`swagger_spec_validator.SwaggerValidationError`
+    """
+    definition = deref(definition_spec)
+    
+    # Validate default value at the definition level if present
+    if 'default' in definition:
+        if definition['default'] is None and definition.get('x-nullable', False) is True:
+            # In case x-nullable property is set to true, null is a valid default
+            pass
+        else:
+            validate_value_type(schema=definition_spec, value=definition['default'], deref=deref)
+    
+    # Validate default values in properties
+    properties = definition.get('properties', {})
+    for property_name, property_spec in iteritems(properties):
         validate_property_default(property_spec, deref)
 
 
